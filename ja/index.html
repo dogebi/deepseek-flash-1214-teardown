@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja" data-theme-default="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek Flash 12 月版：名前はそのまま、モデルは入れ替わった — 動画解剖</title>
+<meta name="description" content="6 分 49 秒の DeepSeek V4.1-Flash 12 月（1214）チェックポイント解説動画の解剖：台本構成、スライドテンプレート、スコア表の脚注の読み方、主張と根拠の分け方。">
+<meta name="theme-color" content="#f6f5fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0b14" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/deepseek-flash-1214-teardown/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/deepseek-flash-1214-teardown/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/deepseek-flash-1214-teardown/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/deepseek-flash-1214-teardown/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/deepseek-flash-1214-teardown/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>動画解剖ノート · モデルレビュー / 2026.12.15</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a href="../zh/">中文</a><a class="on" href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">動画解剖ノート · モデルレビュー</p>
+<h1>名前はそのまま、<br>モデルは入れ替わった<br><em>DeepSeek Flash 12 月版</em></h1>
+<p class="lede">DeepSeek V4.1-Flash の 12 月（1214）版を扱う 6 分 49 秒の長尺レビュー。スコア（ターミナル 39.2→61.1）を誇るより先に、脚注と同名エイリアスの裏で入れ替わったモデル、無人実行の権限設計を読むよう促す。</p>
+</div><dl class="hero-meta">
+<dt>元動画</dt><dd>AI-Native Software Engineer<br>「DeepSeek Flash 12 月版：名前はそのまま、モデルは入れ替わった — 動画解剖」</dd>
+<dt>公開</dt><dd>2026.12.14 · 6:49</dd>
+<dt>対象</dt><dd>V4.1-Flash 1214 · Terminal-Bench 4.1 · OSWorld V2.1 · Computer Use</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目次</div>
+<a href="#s1">一行結論</a>
+<a href="#s2">何が出たか</a>
+<a href="#s3">発表スコア</a>
+<a href="#s4">表の読み方</a>
+<a href="#s5">別名・並列呼び出し・PC 操作</a>
+<a href="#s6">権限と 4 つの解釈</a>
+<a href="#s7">動画の解剖</a>
+<a href="#script">スクリプト</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>一行結論</h2>
+<p>DeepSeek は 12 月 14 日に V4.1-Flash の 12 月（1214）版を公開した。API のモデル名 deepseek-flash と価格は unchanged だが、その名前の裏で応答するモデルがウェブ・アプリ・API すべて同じ日に入れ替わった。新版は PC 操作と並列ツール呼び出しを前面に出し、動画はスコアより先に表の脚注と無人実行の権限設計を読めと語る。</p>
+<div class="kpis">
+<div class="kpi"><span class="v">61.1</span><span class="k">Terminal-Bench 4.1（10 月版 39.2）</span></div>
+<div class="kpi"><span class="v">46.5</span><span class="k">Terminal-Bench Science（11.3 →）</span></div>
+<div class="kpi"><span class="v">65.7</span><span class="k">THU-ResearchMath（42.7 →）</span></div>
+<div class="kpi"><span class="v">6:49</span><span class="k">動画の長さ · チャプター 12</span></div>
+</div>
+<p class="small">数値はすべて動画が引用した DeepSeek 自社測定（ナレーション・画面）。</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>何が出たか</h2>
+<p>仕様表は短い。日付、ライセンス、コンテキスト、チップ、そして自ら認めた差までを 1 枚に載せる。以降の議論はほぼこの 5 行の上に乗る。</p>
+<div class="tablewrap"><table class="plain"><tbody><tr><td>公開</td><td>2026-12-14 · V4.1-Flash 1214（12 月版）</td></tr><tr><td>配布</td><td>ウェブ・アプリ・API が同日に新型へ切替</td></tr><tr><td>重み</td><td>MIT ライセンス · Hugging Face で公開</td></tr><tr><td>コンテキスト</td><td>100 万トークン</td></tr><tr><td>学習</td><td>NVIDIA GPU + Ascend チップ</td></tr><tr><td>自己評価</td><td>トップ独占モデルとの差はまだあると発表文に記載</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2><span class="num">03</span>発表スコア — すべて自社測定</h2>
+<p>数字の前に「すべて DeepSeek が自分で測った数値」と断る。コーディングエージェントの点は自社ハーネスではなく Claude Code で測ったという脚注も紹介する。</p>
+<div class="tablewrap"><table><thead><tr><th>ベンチマーク</th><th>10 月版</th><th>12 月版</th><th>比較モデル</th></tr></thead><tbody><tr><td>Terminal-Bench 4.1</td><td>39.2</td><td>61.1</td><td>GPT 6.2 Sol 61.5 · Opus 66.4 · Claude 系 68.2</td></tr><tr><td>Terminal-Bench Science</td><td>11.3</td><td>46.5</td><td>GPT 67.1 · Opus 63.3</td></tr><tr><td>THU-ResearchMath</td><td>42.7</td><td>65.7</td><td>GPT 86.2 · Opus 81.3</td></tr><tr><td>OSWorld V2.1（星印 82 問サブセット）</td><td>74.9</td><td>83.3</td><td>GPT 75.5 · Opus 87.2</td></tr></tbody></table></div>
+<figure><img src="../assets/svg/ja/ref01.svg" alt="ターミナル作業は GPT 6.2 Sol とほぼ同等、Opus 5.5 が上。" width="1600" height="900"><figcaption><b>ref01</b> ターミナル作業は GPT 6.2 Sol とほぼ同等、Opus 5.5 が上。</figcaption></figure>
+<figure><img src="../assets/svg/ja/ref02.svg" alt="PC 操作は星印同士でだけ比較。" width="1600" height="900"><figcaption><b>ref02</b> PC 操作は星印同士でだけ比較。</figcaption></figure>
+<figure><img src="../assets/svg/ja/ref03.svg" alt="研究水準の数学はまだ差が大きい。" width="1600" height="900"><figcaption><b>ref03</b> 研究水準の数学はまだ差が大きい。</figcaption></figure>
+</section>
+<section id="s4"><h2><span class="num">04</span>表の読み方 — 脚注が試験紙を変える</h2>
+<p>OSWorld V2.1 の星印は「ネットなしの 82 問サブセット」で測った値。モデルが答えを検索できないようする設定で、星印のない Minimax・Kimi の点は各社の報告書の値。同じ表に 2 種類の試験紙が混在している。</p>
+<p>星印同士だけ並べると 12 月版 83.3 · 10 月版 74.9 · GPT 75.5 · Opus 87.2。ベンチマークの版も見る必要がある — 10 月版の公開時、Terminal-Bench 4.0 の点は 42.3 で、今回の 39.2 は 4.1 で測り直した値。</p>
+<p>もう一点、並列ツール呼び出しの利点は終了までの時間だが、具体的な秒数は図にしかない。動画は「図にしかないので今日は語らない」と線を引く。</p>
+<div class="big-quote">スコア表は脚注から読む。どのハーネスで測ったか、星印は何か、ベンチマークの版は何か。<footer>05:44 解釈 1</footer></div>
+</section>
+<section id="s5"><h2><span class="num">05</span>別名・並列呼び出し・PC 操作</h2>
+<p>並列ツール呼び出しは出力長をほぼ同じに保ちつつ、ツール結果を待つ往復を減らして終了時間を縮める。ファイル 3 つを順に呼べば往復 3 回、一度に呼べば待ちは 1 回。発表グラフの軸も「スコア対コスト」から「スコア対所要時間」へ変わった。</p>
+<p>価格表の公式モデル名は deepseek-flash と deepseek-v4-pro の 2 つ。deepseek-flash の裏では 12 月版が応答し、旧名 deepseek-v4-flash の要求も 12 月版が処理する。日付付きの名前がないため、同じコードがいつからか別のモデルへ向かう。自分の作業でも別途確認せよと動画は言う。</p>
+<p>PC 操作は 12 月版から対応し、10 月版と V4 Pro は「勧めない」と明記。モデルはアプリ画面を見てクリック位置と入力を決め、実際の操作はクライアントが行い結果を返す。DeepSeek Harness の内蔵プラグインは既定でオフ、Codex はメッセージ画面からコンピュータツール、Claude Code・Cursor は MCP サーバーが必要。</p>
+</section>
+<section id="s6"><h2><span class="num">06</span>権限設計と 4 つの解釈</h2>
+<p>エージェントはユーザーが承認したアプリだけを操作する。MCP 接続では既定でアプリごとに尋ねる。無人実行では答える人がおらず、同意設定を許可に変えるとその接続の全アプリアクセス要求が自動承認される。動画は、ガイドも全要求の自動承認を意図する場合のみそう書いていること、承認前に利用規約が自動化を許すか確認することを強調する。</p>
+<p>後半は発表と解釈を分ける。DeepSeek は 12 月版がカーネル作成・フレームワーク設計などの自己学習能力を伸ばし、内部ベンチマークを 2 つ作ったとしているが、外部から検証できないため方向として読むべきと述べる。</p>
+<ul><li>スコア表は脚注から — ハーネス、星印、ベンチ版。</li><li>スコアと一緒に所要時間も測り、読み取り系と書き込み系ツールを分ける。</li><li>別名の裏のモデルは変わる — 定番の課題セットで再測定。</li><li>無人操作の許容範囲は接続の全アプリ — 操作アプリの少ない専用環境で。</li></ul>
+<div class="big-quote">あなたのパイプラインは、名前の裏のモデルが変わったことを見抜けるか？<footer>06:41 まとめ</footer></div>
+</section>
+<section id="s7"><h2><span class="num">07</span>動画の解剖 — スライドと 12 チャプター</h2>
+<p>顔出しなし、暗いスライド・表・横棒グラフだけで 6 分 49 秒を保つ。左上に固定ヘッダー（「DeepSeek Flash / 이름은 그대로, 모델이 바뀌었다」）、スライドは 6 種：タイトルカード、キー値カード、大数字比較、横棒、脚注表、権限ダイアグラム。</p>
+<p>説明欄に 12 チャプターがあり、スライド切替とほぼ一致する。強みは主張と出典の分離、ベンチ脚注の読み込み、不都合な事実の開示。弱みは静止画面、高い情報密度、自動字幕の固有名詞誤認識（「GPT-4 の 61.5」、説明欄は GPT 6.2 Sol）、長い情報列挙型タイトル、説明欄に購読誘導がないこと。</p>
+<div class="tablewrap"><table class="plain"><tbody><tr><td>00:00</td><td>DeepSeek Flash：名前はそのまま、モデルが変わった</td></tr><tr><td>00:25</td><td>何が出たか</td></tr><tr><td>00:53</td><td>発表スコア：10 月版 → 12 月版</td></tr><tr><td>01:22</td><td>他モデルと並べる</td></tr><tr><td>01:56</td><td>表の読み方：星印一つで試験紙が変わる</td></tr><tr><td>02:43</td><td>並列ツール呼び出し：スコアより所要時間</td></tr><tr><td>03:19</td><td>同じ名前、違うモデル</td></tr><tr><td>03:59</td><td>コンピュータ操作</td></tr><tr><td>04:37</td><td>権限設計：承認アプリのみ、無人なら？</td></tr><tr><td>05:14</td><td>自己学習を助けるモデル？</td></tr><tr><td>05:41</td><td>私たちの解釈 4 つ</td></tr><tr><td>06:23</td><td>まとめ</td></tr></tbody></table></div>
+<figure><img src="../assets/frames/thumb.jpg" alt="サムネイル — タイトルと同じ情報列挙カード"><figcaption>サムネイル — タイトルと同じ情報列挙カード</figcaption></figure>
+<figure><img src="../assets/frames/grid_0.jpg" alt="タイトルカード、用語ボックス、提供内容カード、39.2 → 61.1"><figcaption><b>00:00–01:30</b> タイトルカード、用語ボックス、提供内容カード、39.2 → 61.1</figcaption></figure>
+<figure><img src="../assets/frames/grid_1.jpg" alt="競合棒グラフ、脚注付き OSWorld 表、表の読み方、並列呼び出し"><figcaption><b>01:30–03:00</b> 競合棒グラフ、脚注付き OSWorld 表、表の読み方、並列呼び出し</figcaption></figure>
+<figure><img src="../assets/frames/grid_2.jpg" alt="別名の価格表、PC 操作の仕組み、スタック別対応"><figcaption><b>03:00–04:30</b> 別名の価格表、PC 操作の仕組み、スタック別対応</figcaption></figure>
+<figure><img src="../assets/frames/grid_3.jpg" alt="無人実行の同意警告、権限フロー、自己学習の方向"><figcaption><b>04:30–06:00</b> 無人実行の同意警告、権限フロー、自己学習の方向</figcaption></figure>
+<figure><img src="../assets/frames/grid_4.jpg" alt="解釈 4 カード、スコア要約、問いかけの結び、フェードアウト"><figcaption><b>06:00–06:49</b> 解釈 4 カード、スコア要約、問いかけの結び、フェードアウト</figcaption></figure>
+<p class="small">フレームは YouTube ストーリーボードのタイル（約 4.5 秒間隔、320×180）を時系列に並べたもの。高画質形式は PO トークン制限で未確認、字幕の「Claude 68.2」は説明欄に対応するモデル名がない。</p>
+</section>
+<section id="script"><h2><span class="num">08</span>全文スクリプト</h2><p>YouTube 自動字幕を整えた原韓国語テキスト。固有名詞の誤認識があるため本文と照合して読んでほしい。</p><details class="script"><summary>スクリプトを開く</summary><div id="scriptBody"></div></details><p class="small">元動画とスクリプトは AI-Native Software Engineer のもの。数値と画面を引用したノートで、元 mp4 は配布しない。権利者の申し出があれば取り下げる。</p><p class="small"><a href="https://youtu.be/xDugLObvJKA" target="_blank" rel="noopener">youtu.be/xDugLObvJKA</a></p></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>元動画：AI-Native Software Engineer<br>영상 해부 · 정리 dogebi</div><div>数値はナレーション・画面・発表文の引用。<br>2026.12.15</div>
+</div></footer>
+<script>window.LANG="ja";</script>
+<script src="../transcript.js"></script>
+<script src="../theme.js" defer></script>
+<script>
+document.documentElement.style.scrollBehavior="auto";
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

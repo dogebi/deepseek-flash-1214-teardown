@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme-default="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek Flash December update: same name, new model — video teardown</title>
+<meta name="description" content="Teardown of a 6:49 review of DeepSeek V4.1-Flash December (1214) checkpoint: script structure, slide template, how to read its benchmark footnotes, and how it separates claims from evidence.">
+<meta name="theme-color" content="#f6f5fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0b14" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/deepseek-flash-1214-teardown/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/deepseek-flash-1214-teardown/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/deepseek-flash-1214-teardown/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/deepseek-flash-1214-teardown/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/deepseek-flash-1214-teardown/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>VIDEO TEARDOWN · MODEL REVIEW / 2026.12.15</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a class="on" href="../en/">EN</a><a href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">VIDEO TEARDOWN · MODEL REVIEW</p>
+<h1>Same name,<br>new model<br><em>DeepSeek Flash, December</em></h1>
+<p class="lede">A 6:49 long-form review of DeepSeek V4.1-Flash&#x27;s December (1214) checkpoint. Rather than bragging about the scores (terminal 39.2→61.1), the video asks you to read the footnotes, the model swap behind an unchanged alias, and the permission model for unattended computer use.</p>
+</div><dl class="hero-meta">
+<dt>Source</dt><dd>AI-Native Software Engineer<br>「DeepSeek Flash December update: same name, new model — video teardown」</dd>
+<dt>Published</dt><dd>2026.12.14 · 6:49</dd>
+<dt>Subject</dt><dd>V4.1-Flash 1214 · Terminal-Bench 4.1 · OSWorld V2.1 · Computer Use</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">Contents</div>
+<a href="#s1">Verdict</a>
+<a href="#s2">What shipped</a>
+<a href="#s3">Reported scores</a>
+<a href="#s4">Reading the table</a>
+<a href="#s5">Alias, parallel calls, computer use</a>
+<a href="#s6">Permissions and four readings</a>
+<a href="#s7">Video anatomy</a>
+<a href="#script">Transcript</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>One-line verdict</h2>
+<p>On 14 December DeepSeek released the December (1214) checkpoint of V4.1-Flash. The API model name deepseek-flash and its price stayed the same, but the model answering behind that name was swapped on web, app and API on the same day. The update leans on computer use and parallel tool calls; the video argues you should read the footnotes and the permission design before the headline scores.</p>
+<div class="kpis">
+<div class="kpi"><span class="v">61.1</span><span class="k">Terminal-Bench 4.1 (October: 39.2)</span></div>
+<div class="kpi"><span class="v">46.5</span><span class="k">Terminal-Bench Science (from 11.3)</span></div>
+<div class="kpi"><span class="v">65.7</span><span class="k">THU-ResearchMath (from 42.7)</span></div>
+<div class="kpi"><span class="v">6:49</span><span class="k">running time · 12 chapters</span></div>
+</div>
+<p class="small">All figures are DeepSeek&#x27;s own measurements as quoted in the video — narration and on-screen.</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>What shipped</h2>
+<p>The spec table is short: date, licence, context, silicon, and the gap DeepSeek admits to. Almost everything later in the video rests on these five rows.</p>
+<div class="tablewrap"><table class="plain"><tbody><tr><td>Release</td><td>2026-12-14 · V4.1-Flash 1214 (December)</td></tr><tr><td>Distribution</td><td>web, app and API switched the same day</td></tr><tr><td>Weights</td><td>MIT licence · on Hugging Face</td></tr><tr><td>Context</td><td>1 million tokens</td></tr><tr><td>Training</td><td>NVIDIA GPUs + Ascend chips</td></tr><tr><td>Self-assessment</td><td>the release notes admit a remaining gap to top proprietary models</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2><span class="num">03</span>Reported scores — all self-measured</h2>
+<p>Before any number the video notes they are all DeepSeek&#x27;s own measurements. It also surfaces the footnote that coding-agent scores were measured in a Claude Code harness, not their own.</p>
+<div class="tablewrap"><table><thead><tr><th>Benchmark</th><th>October</th><th>December</th><th>Compared with</th></tr></thead><tbody><tr><td>Terminal-Bench 4.1</td><td>39.2</td><td>61.1</td><td>GPT 6.2 Sol 61.5 · Opus 66.4 · Claude 68.2</td></tr><tr><td>Terminal-Bench Science</td><td>11.3</td><td>46.5</td><td>GPT 67.1 · Opus 63.3</td></tr><tr><td>THU-ResearchMath</td><td>42.7</td><td>65.7</td><td>GPT 86.2 · Opus 81.3</td></tr><tr><td>OSWorld V2.1 (starred 82-task subset)</td><td>74.9</td><td>83.3</td><td>GPT 75.5 · Opus 87.2</td></tr></tbody></table></div>
+<figure><img src="../assets/svg/en/ref01.svg" alt="Terminal work now matches GPT 6.2 Sol; Opus 5.5 is still ahead." width="1600" height="900"><figcaption><b>ref01</b> Terminal work now matches GPT 6.2 Sol; Opus 5.5 is still ahead.</figcaption></figure>
+<figure><img src="../assets/svg/en/ref02.svg" alt="Computer use can only be compared star to star." width="1600" height="900"><figcaption><b>ref02</b> Computer use can only be compared star to star.</figcaption></figure>
+<figure><img src="../assets/svg/en/ref03.svg" alt="Research-level maths still lags well behind." width="1600" height="900"><figcaption><b>ref03</b> Research-level maths still lags well behind.</figcaption></figure>
+</section>
+<section id="s4"><h2><span class="num">04</span>Reading the table — a footnote swaps the exam</h2>
+<p>The star on OSWorld V2.1 means the 82-task subset with no internet — a setting meant to stop the model looking up answers. Unstarred Minimax and Kimi numbers come from those companies&#x27; own reports, so one table mixes two different exams.</p>
+<p>Starred rows only: December 83.3 · October 74.9 · GPT 75.5 · Opus 87.2. Benchmark versions matter too — when the October checkpoint launched, Terminal-Bench 4.0 scored 42.3; the 39.2 in this table is a re-run on 4.1.</p>
+<p>One more: the gain from parallel tool calls is wall-clock time, and the numbers live only in a figure. The video draws a line — it will not quote times it cannot read off the slide.</p>
+<div class="big-quote">Read a score table from its footnotes: which harness, what the star means, which benchmark version.<footer>05:44, reading 1</footer></div>
+</section>
+<section id="s5"><h2><span class="num">05</span>Alias, parallel calls, computer use</h2>
+<p>Parallel tool calling keeps output length similar while cutting the round-trips spent waiting for tool results. Three files read one at a time is three waits; called together it is one. The release graph&#x27;s axis moves from score-versus-cost to score-versus-time.</p>
+<p>The price list has two official names: deepseek-flash and deepseek-v4-pro. deepseek-flash now answers with the December checkpoint, and legacy deepseek-v4-flash requests are handled by it too. There is no dated name, so the same code silently starts reaching a different model — check your own workload separately rather than assuming scores went up.</p>
+<p>Computer use starts with the December checkpoint; October and V4 Pro are explicitly not recommended for it. The model looks at app windows and decides where to click and what to type; the client performs the action and returns the result. The built-in DeepSeek Harness plugin is off by default, Codex exposes computer tools in its message window, and Claude Code or Cursor needs an MCP server.</p>
+</section>
+<section id="s6"><h2><span class="num">06</span>Permission design and four readings</h2>
+<p>The agent can only touch apps the user has approved. Over MCP the default is to ask per app. In unattended runs nobody is there to answer, and turning consent to allow auto-approves every app-access request on that connection. The video stresses the guide only says to do that when you intend to auto-approve everything, and to check first whether the app&#x27;s terms allow automation.</p>
+<p>The closing separates release from interpretation. DeepSeek says the December checkpoint grew self-improvement skills — kernel writing, framework design — and built two internal benchmarks, but those cannot be checked from outside and should be read as direction only.</p>
+<ul><li>Read score tables from the footnotes — harness, star, benchmark version.</li><li>Measure wall-clock time too, and separate read tools from write tools.</li><li>The model behind an alias changes — re-run a fixed task set when it does.</li><li>Unattended computer use allows every app on that connection — use a dedicated environment.</li></ul>
+<div class="big-quote">Can your pipeline tell that the model behind the name changed?<footer>06:41, wrap-up</footer></div>
+</section>
+<section id="s7"><h2><span class="num">07</span>Video anatomy — slides and 12 chapters</h2>
+<p>No face, only dark slides, tables and horizontal bars for 6:49. A running header sits top-left (&#x27;DeepSeek Flash / 이름은 그대로, 모델이 바뀌었다&#x27;) and six slide types repeat: title card, key-value card, big-number comparison, bar chart, footnote table, permission diagram.</p>
+<p>Twelve chapters match the slide changes. Strengths: claims separated from sources, benchmark footnotes read aloud, inconvenient facts kept. Weaknesses: static visuals, dense slides, proper-noun mistranscription in auto captions (&#x27;GPT-4&#x27;s 61.5&#x27; versus GPT 6.2 Sol in the description), a keyword-stuffed title, and no subscribe/comment call to action.</p>
+<div class="tablewrap"><table class="plain"><tbody><tr><td>00:00</td><td>DeepSeek Flash: same name, new model</td></tr><tr><td>00:25</td><td>What shipped</td></tr><tr><td>00:53</td><td>Reported scores: October → December</td></tr><tr><td>01:22</td><td>Side by side with other models</td></tr><tr><td>01:56</td><td>Reading the table: one star swaps the exam</td></tr><tr><td>02:43</td><td>Parallel tool calls: time, not score</td></tr><tr><td>03:19</td><td>Same name, different model</td></tr><tr><td>03:59</td><td>Computer use</td></tr><tr><td>04:37</td><td>Permission design: approved apps only, what if unattended?</td></tr><tr><td>05:14</td><td>A model that helps train models?</td></tr><tr><td>05:41</td><td>Our four readings</td></tr><tr><td>06:23</td><td>Wrap-up</td></tr></tbody></table></div>
+<figure><img src="../assets/frames/thumb.jpg" alt="Thumbnail — the same keyword-stuffed title card"><figcaption>Thumbnail — the same keyword-stuffed title card</figcaption></figure>
+<figure><img src="../assets/frames/grid_0.jpg" alt="Title card, term boxes, what-shipped card, 39.2 → 61.1 comparison"><figcaption><b>00:00–01:30</b> Title card, term boxes, what-shipped card, 39.2 → 61.1 comparison</figcaption></figure>
+<figure><img src="../assets/frames/grid_1.jpg" alt="Competitor bar chart, OSWorld table with footnotes, parallel-call diagram"><figcaption><b>01:30–03:00</b> Competitor bar chart, OSWorld table with footnotes, parallel-call diagram</figcaption></figure>
+<figure><img src="../assets/frames/grid_2.jpg" alt="Alias price list, computer-use mechanics, support per stack"><figcaption><b>03:00–04:30</b> Alias price list, computer-use mechanics, support per stack</figcaption></figure>
+<figure><img src="../assets/frames/grid_3.jpg" alt="Unattended consent warning, permission flow, self-improvement"><figcaption><b>04:30–06:00</b> Unattended consent warning, permission flow, self-improvement</figcaption></figure>
+<figure><img src="../assets/frames/grid_4.jpg" alt="Four readings, score summary, question close, fade out"><figcaption><b>06:00–06:49</b> Four readings, score summary, question close, fade out</figcaption></figure>
+<p class="small">Frames are YouTube storyboard tiles (~4.5 s apart, 320×180) stitched in time order. The high-quality format was behind a PO-token check, and the auto-caption&#x27;s &#x27;Claude 68.2&#x27; has no matching model name in the description.</p>
+</section>
+<section id="script"><h2><span class="num">08</span>Full transcript</h2><p>The original Korean auto-captions, cleaned into paragraphs. Check proper nouns against the body text.</p><details class="script"><summary>Open transcript</summary><div id="scriptBody"></div></details><p class="small">The video and transcript belong to AI-Native Software Engineer. This note quotes figures and frames and does not host the original mp4. Removed on request from the rights holder.</p><p class="small"><a href="https://youtu.be/xDugLObvJKA" target="_blank" rel="noopener">youtu.be/xDugLObvJKA</a></p></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>Source: AI-Native Software Engineer<br>영상 해부 · 정리 dogebi</div><div>Figures quoted from narration, on-screen graphics and the release notes.<br>2026.12.15</div>
+</div></footer>
+<script>window.LANG="en";</script>
+<script src="../transcript.js"></script>
+<script src="../theme.js" defer></script>
+<script>
+document.documentElement.style.scrollBehavior="auto";
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>

@@ -1,0 +1,47 @@
+{
+  "tag": "AI-NATIVE SOFTWARE ENGINEER / DEEPSEEK V4.1-FLASH 1214",
+  "charts": [
+    {
+      "id": "ref01",
+      "type": "bars",
+      "title": { "ko": "Terminal-Bench 4.1", "en": "Terminal-Bench 4.1", "zh": "Terminal-Bench 4.1", "ja": "Terminal-Bench 4.1" },
+      "sub": { "ko": "딥시크 발표 기준 · 10월 판 39.2 → 12월 판 61.1", "en": "DeepSeek self-reported · Oct 39.2 → Dec 61.1", "zh": "DeepSeek 自测 · 10 月版 39.2 → 12 月版 61.1", "ja": "DeepSeek 自己測定 · 10 月版 39.2 → 12 月版 61.1" },
+      "rows": [
+        { "label": { "ko": "DeepSeek 12월 판", "en": "DeepSeek Dec", "zh": "DeepSeek 12 月版", "ja": "DeepSeek 12 月版" }, "value": 61.1, "display": "61.1", "unit": "점", "color": "teal" },
+        { "label": { "ko": "DeepSeek 10월 판", "en": "DeepSeek Oct", "zh": "DeepSeek 10 月版", "ja": "DeepSeek 10 月版" }, "value": 39.2, "display": "39.2", "unit": "점", "color": "muted" },
+        { "label": "GPT 6.2 Sol", "value": 61.5, "display": "61.5", "unit": "점", "color": "blue" },
+        { "label": "Opus 5.5", "value": 66.4, "display": "66.4", "unit": "점", "color": "amber" }
+      ],
+      "scale": 80, "y0": 330, "step": 132,
+      "foot": { "ko": "딥시크 자체 측정 · 코딩 에이전트 점수는 Claude Code 하네스", "en": "DeepSeek's own measurement · coding scores measured in a Claude Code harness", "zh": "DeepSeek 自测 · 编程分数在 Claude Code 框架中测得", "ja": "DeepSeek 自己測定 · コーディング点は Claude Code ハーネスで測定" }
+    },
+    {
+      "id": "ref02",
+      "type": "bars",
+      "title": { "ko": "OSWorld V2.1 — 별표끼리만", "en": "OSWorld V2.1 — starred rows only", "zh": "OSWorld V2.1 — 仅星号项", "ja": "OSWorld V2.1 — 星印の行のみ" },
+      "sub": { "ko": "인터넷 없는 82문제 부분집합에서 잰 컴퓨터 조작 점수", "en": "Computer-use score on the 82-task subset without internet", "zh": "无网络 82 题子集上的电脑操作得分", "ja": "ネットなし 82 問サブセットでのコンピュータ操作スコア" },
+      "rows": [
+        { "label": { "ko": "DeepSeek 12월 판", "en": "DeepSeek Dec", "zh": "DeepSeek 12 月版", "ja": "DeepSeek 12 月版" }, "value": 83.3, "display": "83.3", "unit": "점", "color": "teal" },
+        { "label": { "ko": "DeepSeek 10월 판", "en": "DeepSeek Oct", "zh": "DeepSeek 10 月版", "ja": "DeepSeek 10 月版" }, "value": 74.9, "display": "74.9", "unit": "점", "color": "muted" },
+        { "label": "GPT 6.2 Sol", "value": 75.5, "display": "75.5", "unit": "점", "color": "blue" },
+        { "label": "Opus 5.5", "value": 87.2, "display": "87.2", "unit": "점", "color": "amber" }
+      ],
+      "scale": 100, "y0": 330, "step": 132,
+      "foot": { "ko": "star 없는 Minimax·Kimi 수치는 각사 보고서 값 — 섞어 비교하지 말 것", "en": "Unstarred Minimax and Kimi figures come from their own reports — do not mix them", "zh": "无星号的 Minimax、Kimi 数值来自各自报告 — 不要混比", "ja": "星印なしの Minimax・Kimi は各社報告値 — 混ぜて比べない" }
+    },
+    {
+      "id": "ref03",
+      "type": "bars",
+      "title": { "ko": "THU-ResearchMath", "en": "THU-ResearchMath", "zh": "THU-ResearchMath", "ja": "THU-ResearchMath" },
+      "sub": { "ko": "연구 수준 수학 문제 — 격차가 남아 있다", "en": "Research-level maths — the gap remains", "zh": "研究级数学题 — 差距仍在", "ja": "研究水準の数学問題 — 差は残る" },
+      "rows": [
+        { "label": { "ko": "DeepSeek 12월 판", "en": "DeepSeek Dec", "zh": "DeepSeek 12 月版", "ja": "DeepSeek 12 月版" }, "value": 65.7, "display": "65.7", "unit": "점", "color": "teal" },
+        { "label": { "ko": "DeepSeek 10월 판", "en": "DeepSeek Oct", "zh": "DeepSeek 10 月版", "ja": "DeepSeek 10 月版" }, "value": 42.7, "display": "42.7", "unit": "점", "color": "muted" },
+        { "label": "GPT 6.2 Sol", "value": 86.2, "display": "86.2", "unit": "점", "color": "blue" },
+        { "label": "Opus 5.5", "value": 81.3, "display": "81.3", "unit": "점", "color": "amber" }
+      ],
+      "scale": 100, "y0": 330, "step": 132,
+      "foot": { "ko": "딥시크 자체 측정 · 터미널 작업과 달리 연구 과제는 격차가 크다", "en": "DeepSeek's own measurement · unlike terminal work, research tasks lag far behind", "zh": "DeepSeek 自测 · 与终端任务不同，研究题差距很大", "ja": "DeepSeek 自己測定 · ターミナル業務と違い研究課題は差が大きい" }
+    }
+  ]
+}

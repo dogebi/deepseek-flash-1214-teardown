@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh" data-theme-default="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek Flash 12 月版：名字不变，模型已换 — 视频拆解</title>
+<meta name="description" content="对 6 分 49 秒 DeepSeek V4.1-Flash 12 月（1214）检查点评测视频的拆解：脚本结构、幻灯片模板、如何读分数表的脚注，以及它如何区分主张与证据。">
+<meta name="theme-color" content="#f6f5fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0b14" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/deepseek-flash-1214-teardown/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/deepseek-flash-1214-teardown/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/deepseek-flash-1214-teardown/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/deepseek-flash-1214-teardown/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/deepseek-flash-1214-teardown/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>视频拆解 · 模型评测 / 2026.12.15</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a class="on" href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">视频拆解 · 模型评测</p>
+<h1>名字不变，<br>模型已换<br><em>DeepSeek Flash 12 月版</em></h1>
+<p class="lede">6 分 49 秒的 DeepSeek V4.1-Flash 12 月（1214）检查点评测长视频。它不炫耀分数（终端 39.2→61.1），而先提醒读脚注、同名别名背后被替换的模型，以及无人值守的执行权限。</p>
+</div><dl class="hero-meta">
+<dt>原视频</dt><dd>AI-Native Software Engineer<br>「DeepSeek Flash 12 月版：名字不变，模型已换 — 视频拆解」</dd>
+<dt>发布</dt><dd>2026.12.14 · 6:49</dd>
+<dt>对象</dt><dd>V4.1-Flash 1214 · Terminal-Bench 4.1 · OSWorld V2.1 · Computer Use</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目录</div>
+<a href="#s1">一句话结论</a>
+<a href="#s2">发布了什么</a>
+<a href="#s3">公布分数</a>
+<a href="#s4">读表</a>
+<a href="#s5">别名·并行调用·电脑操作</a>
+<a href="#s6">权限与四点解读</a>
+<a href="#s7">视频结构</a>
+<a href="#script">脚本</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>一句话结论</h2>
+<p>DeepSeek 于 12 月 14 日发布 V4.1-Flash 12 月（1214）版。API 模型名 deepseek-flash 与价格不变，但网页、应用、API 在同一天都换成了新模型。新版本主打电脑操作与并行工具调用；视频主张先看脚注和无人值守权限设计，再看分数。</p>
+<div class="kpis">
+<div class="kpi"><span class="v">61.1</span><span class="k">Terminal-Bench 4.1（10 月版 39.2）</span></div>
+<div class="kpi"><span class="v">46.5</span><span class="k">Terminal-Bench Science（11.3 →）</span></div>
+<div class="kpi"><span class="v">65.7</span><span class="k">THU-ResearchMath（42.7 →）</span></div>
+<div class="kpi"><span class="v">6:49</span><span class="k">视频长度 · 12 个章节</span></div>
+</div>
+<p class="small">所有数字均为视频引用的 DeepSeek 自测值（旁白与画面）。</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>发布了什么</h2>
+<p>规格表很短：日期、许可、上下文、芯片，以及官方承认的差距。后面的讨论几乎都建立在这五行之上。</p>
+<div class="tablewrap"><table class="plain"><tbody><tr><td>发布</td><td>2026-12-14 · V4.1-Flash 1214（12 月版）</td></tr><tr><td>分发</td><td>网页、应用、API 同一天切换</td></tr><tr><td>权重</td><td>MIT 许可 · Hugging Face 公开</td></tr><tr><td>上下文</td><td>100 万 token</td></tr><tr><td>训练</td><td>NVIDIA GPU + Ascend 芯片</td></tr><tr><td>自评</td><td>发布说明承认与顶级闭源模型仍有差距</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2><span class="num">03</span>公布分数 — 均为自测</h2>
+<p>在给出数字之前，视频先强调它们都是 DeepSeek 自己测的；并提到脚注：编程代理分数是在 Claude Code 框架中测得，而非自家框架。</p>
+<div class="tablewrap"><table><thead><tr><th>基准</th><th>10 月版</th><th>12 月版</th><th>对比模型</th></tr></thead><tbody><tr><td>Terminal-Bench 4.1</td><td>39.2</td><td>61.1</td><td>GPT 6.2 Sol 61.5 · Opus 66.4 · Claude 系 68.2</td></tr><tr><td>Terminal-Bench Science</td><td>11.3</td><td>46.5</td><td>GPT 67.1 · Opus 63.3</td></tr><tr><td>THU-ResearchMath</td><td>42.7</td><td>65.7</td><td>GPT 86.2 · Opus 81.3</td></tr><tr><td>OSWorld V2.1（星号 82 题子集）</td><td>74.9</td><td>83.3</td><td>GPT 75.5 · Opus 87.2</td></tr></tbody></table></div>
+<figure><img src="../assets/svg/zh/ref01.svg" alt="终端任务已接近 GPT 6.2 Sol，Opus 5.5 仍领先。" width="1600" height="900"><figcaption><b>ref01</b> 终端任务已接近 GPT 6.2 Sol，Opus 5.5 仍领先。</figcaption></figure>
+<figure><img src="../assets/svg/zh/ref02.svg" alt="电脑操作只能星号对星号比较。" width="1600" height="900"><figcaption><b>ref02</b> 电脑操作只能星号对星号比较。</figcaption></figure>
+<figure><img src="../assets/svg/zh/ref03.svg" alt="研究级数学仍有较大差距。" width="1600" height="900"><figcaption><b>ref03</b> 研究级数学仍有较大差距。</figcaption></figure>
+</section>
+<section id="s4"><h2><span class="num">04</span>读表 — 脚注换了考卷</h2>
+<p>OSWorld V2.1 的星号表示“无网络的 82 题子集”，用于防止模型查答案。没有星号的 Minimax、Kimi 分数来自各自公司的报告，同一张表里混了两套考卷。</p>
+<p>只比星号项：12 月版 83.3 · 10 月版 74.9 · GPT 75.5 · Opus 87.2。基准版本也要看——10 月版刚发布时 Terminal-Bench 4.0 得 42.3，本次表中的 39.2 是在 4.1 上重测的。</p>
+<p>另外，并行工具调用的收益是端到端时间，但具体时间只存在于图里。视频划清界限：图里读不到的数字，今天不念。</p>
+<div class="big-quote">先读分数表的脚注：用的是什么框架、星号是什么、基准是哪个版本。<footer>05:44 解读一</footer></div>
+</section>
+<section id="s5"><h2><span class="num">05</span>别名·并行调用·电脑操作</h2>
+<p>并行工具调用在输出长度相近的情况下，减少等待工具结果的往返次数。读三个文件，逐个调用要等三次；一起调用只等一次。发布图表的横轴也从“分数对成本”换成了“分数对耗时”。</p>
+<p>价格表里的官方模型名只有 deepseek-flash 与 deepseek-v4-pro。deepseek-flash 现在由 12 月版应答，旧名 deepseek-v4-flash 的请求也由 12 月版处理。没有带日期的名字，所以同一段代码迟早会悄悄连到另一个模型——视频提醒要单独验证自己的工作负载。</p>
+<p>电脑操作从 12 月版开始支持，10 月版与 V4 Pro 明确“不推荐”。模型看应用窗口决定点哪里、输入什么，实际操作由客户端执行并回传结果。DeepSeek Harness 内置插件默认关闭，Codex 在消息窗口中选择电脑工具，Claude Code、Cursor 需要挂 MCP 服务器。</p>
+</section>
+<section id="s6"><h2><span class="num">06</span>权限设计与四点解读</h2>
+<p>代理只能操作使用者批准的应用。通过 MCP 接入时默认逐应用询问。无人值守运行时没人可回答，把同意设置改为允许，就会自动批准该连接的所有应用访问请求。视频强调指南只在打算自动批准全部请求时才这么写，并建议先确认应用条款是否允许自动化。</p>
+<p>后半部分把发布与解读分开。DeepSeek 称 12 月版提升了自我学习能力（内核编写、框架设计）并做了两个内部基准，但这些外部无法验证，只能当方向看。</p>
+<ul><li>读分数表先读脚注——框架、星号、基准版本。</li><li>同时测量耗时，并把读类工具与写类工具分开。</li><li>别名背后的模型会变——固定任务集重新测。</li><li>无人值守的授权范围是整个连接的所有应用——放到专用环境里跑。</li></ul>
+<div class="big-quote">你的流水线能发现名字背后的模型被换了吗？<footer>06:41 总结</footer></div>
+</section>
+<section id="s7"><h2><span class="num">07</span>视频结构 — 幻灯片与 12 章节</h2>
+<p>全程无真人出镜，只用深色幻灯片、表格和横向条形图撑起 6 分 49 秒。左上角固定页眉（“DeepSeek Flash / 이름은 그대로, 모델이 바뀌었다”），幻灯片有 6 种：标题卡、键值卡、大数字对比、条形图、带脚注的表、权限流程图。</p>
+<p>说明栏有 12 个章节，基本对应页面切换。优点是主张与出处分离、逐条读基准脚注、公开不利事实。缺点是画面静止、信息密度高、自动字幕专有名词识别错误（“GPT-4 的 61.5”，说明栏为 GPT 6.2 Sol）、标题堆砌关键词、说明栏没有引导订阅。</p>
+<div class="tablewrap"><table class="plain"><tbody><tr><td>00:00</td><td>DeepSeek Flash：名字不变，模型已换</td></tr><tr><td>00:25</td><td>发布了什么</td></tr><tr><td>00:53</td><td>公布分数：10 月版 → 12 月版</td></tr><tr><td>01:22</td><td>与其他模型并列</td></tr><tr><td>01:56</td><td>读表：一个星号换了考卷</td></tr><tr><td>02:43</td><td>并行工具调用：比分数更看耗时</td></tr><tr><td>03:19</td><td>同名，不同模型</td></tr><tr><td>03:59</td><td>电脑操作</td></tr><tr><td>04:37</td><td>权限设计：只操作批准的应用，无人值守呢？</td></tr><tr><td>05:14</td><td>帮助自我训练的模型？</td></tr><tr><td>05:41</td><td>我们的四点解读</td></tr><tr><td>06:23</td><td>总结</td></tr></tbody></table></div>
+<figure><img src="../assets/frames/thumb.jpg" alt="封面——与标题一样的信息堆砌卡"><figcaption>封面——与标题一样的信息堆砌卡</figcaption></figure>
+<figure><img src="../assets/frames/grid_0.jpg" alt="标题卡、术语框、“发布了什么”卡、39.2 → 61.1 对比"><figcaption><b>00:00–01:30</b> 标题卡、术语框、“发布了什么”卡、39.2 → 61.1 对比</figcaption></figure>
+<figure><img src="../assets/frames/grid_1.jpg" alt="竞品条形图、带脚注的 OSWorld 表、读表、并行调用"><figcaption><b>01:30–03:00</b> 竞品条形图、带脚注的 OSWorld 表、读表、并行调用</figcaption></figure>
+<figure><img src="../assets/frames/grid_2.jpg" alt="别名价格表、电脑操作流程、各技术栈支持方式"><figcaption><b>03:00–04:30</b> 别名价格表、电脑操作流程、各技术栈支持方式</figcaption></figure>
+<figure><img src="../assets/frames/grid_3.jpg" alt="无人值守同意警告、权限流程、自我训练方向"><figcaption><b>04:30–06:00</b> 无人值守同意警告、权限流程、自我训练方向</figcaption></figure>
+<figure><img src="../assets/frames/grid_4.jpg" alt="四点解读卡、分数总结、提问式结尾、淡出"><figcaption><b>06:00–06:49</b> 四点解读卡、分数总结、提问式结尾、淡出</figcaption></figure>
+<p class="small">画面取自 YouTube 故事板瓦片（约 4.5 秒间隔，320×180）按时间拼接。高画质格式因 PO token 限制未能确认；自动字幕的“Claude 68.2”在说明栏无对应模型名。</p>
+</section>
+<section id="script"><h2><span class="num">08</span>完整脚本</h2><p>YouTube 自动字幕整理的原韩文文本。专有名词可能有误识别，请与正文对照。</p><details class="script"><summary>展开脚本</summary><div id="scriptBody"></div></details><p class="small">原视频与脚本归 AI-Native Software Engineer 所有。本页引用数字与画面，不托管原 mp4。权利方要求即下架。</p><p class="small"><a href="https://youtu.be/xDugLObvJKA" target="_blank" rel="noopener">youtu.be/xDugLObvJKA</a></p></section>
+</main></div></div>
+<footer><div class="wrap">
+<div>原视频：AI-Native Software Engineer<br>영상 해부 · 정리 dogebi</div><div>数字引用自旁白、画面与发布说明。<br>2026.12.15</div>
+</div></footer>
+<script>window.LANG="zh";</script>
+<script src="../transcript.js"></script>
+<script src="../theme.js" defer></script>
+<script>
+document.documentElement.style.scrollBehavior="auto";
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+const sb=document.getElementById("scriptBody");
+if(sb&&window.TRANSCRIPT)sb.innerHTML=window.TRANSCRIPT.map(p=>"<p>"+p+"</p>").join("");
+</script></body></html>
