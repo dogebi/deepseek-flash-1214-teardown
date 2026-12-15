@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek Flash 12월 판 — AI-Native Software Engineer 영상 해부</title>
+<meta name="description" content="DeepSeek V4.1-Flash 12월(1214) 체크포인트를 다룬 6:49 롱폼 설명 영상의 대본 구조, 슬라이드 템플릿, 근거 표기 방식과 약점을 챕터·자막·프레임 기준으로 분석한 노트.">
+<style>
+  :root{
+    --paper:#f7f5f0;
+    --ink:#16181c;
+    --muted:#5d636c;
+    --rule:#d9d4c8;
+    --accent:#0f5c4a;
+    --accent-soft:#e6efe9;
+    --code:#efebe2;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(15,92,74,.35)}
+  a:hover{border-bottom-color:var(--accent)}
+
+  header.top{padding:64px 0 40px;border-bottom:1px solid var(--rule)}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+  h1{font-family:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:clamp(34px,5.6vw,62px);line-height:1.14;letter-spacing:-.02em;margin:0 0 22px;max-width:17ch}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:19px;color:var(--muted);max-width:64ch;margin:0}
+  .lede strong{color:var(--ink);font-weight:700}
+
+  .vcard{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0;border:1px solid var(--ink);background:#fff;margin-top:34px}
+  .vcard .shot{line-height:0;border-right:1px solid var(--ink)}
+  .vcard .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .vcard .body{padding:20px 22px}
+  .vcard .who{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .vcard h2{font-size:20px;line-height:1.4;margin:0 0 12px;font-weight:700}
+  .vcard h2 a{border:0}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;font-size:13px;color:var(--muted);margin-top:14px;padding-top:14px;border-top:1px dashed var(--rule)}
+  .stats b{display:block;color:var(--ink);font-size:17px;font-weight:700;line-height:1.3}
+
+  section{padding:56px 0;border-bottom:1px solid var(--rule)}
+  .grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:44px;align-items:start}
+  .rail{position:sticky;top:24px}
+  .rail .num{font-family:Georgia,serif;font-size:15px;color:var(--muted);display:block;margin-bottom:8px;letter-spacing:.08em}
+  .rail h2{font-family:"Noto Serif KR",Georgia,serif;font-size:23px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+  .rail p{font-size:13px;color:var(--muted);margin:0}
+  h3{font-size:17px;margin:34px 0 12px;letter-spacing:-.01em}
+  h3:first-child{margin-top:0}
+  h3 .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:2px 7px;margin-right:9px;vertical-align:2px;font-weight:600}
+  p{margin:0 0 14px}
+  ul{margin:0 0 16px;padding-left:20px}
+  li{margin-bottom:8px}
+  li::marker{color:var(--accent)}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0 22px}
+  th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}
+  th{width:132px;color:var(--muted);font-weight:600;white-space:nowrap}
+  td.num,th.num{width:72px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted);font-size:13px}
+  tr:last-child td,tr:last-child th{border-bottom:0}
+  .score th{width:auto;font-size:14px;letter-spacing:.02em}
+  .score thead th{color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+  .score td:first-child{color:var(--ink);font-weight:600}
+
+  .tl{border-top:1px solid var(--ink);margin:10px 0 24px}
+  .tl .row{display:grid;grid-template-columns:76px 168px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .tl .t{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);padding-top:2px}
+  .tl .k{font-weight:700;font-size:14px}
+  .tl .d{font-size:14.5px}
+  .quote{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:6px 0 0;color:var(--ink);font-size:14.5px}
+
+  figure{margin:22px 0 26px}
+  figure img{max-width:100%;height:auto;display:block;border:1px solid var(--rule);background:#fff}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+  .note{border:1px solid var(--rule);background:#fff;padding:16px 18px;margin:18px 0 24px;font-size:14.5px}
+  .note b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:38px}
+  .two h3{margin-top:0}
+  code{background:var(--code);padding:1px 5px;font-size:13.5px}
+
+  footer{padding:44px 0 64px;font-size:13px;color:var(--muted)}
+  footer .fin{font-family:"Noto Serif KR",Georgia,serif;font-size:22px;color:var(--ink);margin-bottom:10px}
+
+  @media (max-width:860px){
+    .wrap{padding:0 18px}
+    .grid{grid-template-columns:1fr;gap:22px}
+    .rail{position:static}
+    .vcard{grid-template-columns:1fr}
+    .vcard .shot{border-right:0;border-bottom:1px solid var(--ink)}
+    .two{grid-template-columns:1fr}
+    header.top{padding:44px 0 30px}
+    .tl .row{grid-template-columns:66px minmax(0,1fr);gap:10px}
+    .tl .d{grid-column:2}
+    th{width:104px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">
+      <span>Long-form Teardown</span>
+      <span>분석일 2026-12-15</span>
+      <span>6:49 · 12 chapters</span>
+    </div>
+    <h1>같은 이름, <em>바뀐 모델</em></h1>
+    <p class="lede">DeepSeek V4.1-Flash 12월(1214) 체크포인트를 다룬 6분 49초 설명 영상. 앞서 뜯은 숏츠 2편과 달리 <strong>슬라이드·표·차트 중심의 롱폼 리뷰</strong>다. 챕터, 자막, 스토리보드 프레임을 기준으로 대본 구조와 근거 표기 방식을 정리했다.</p>
+
+    <div class="vcard">
+      <a class="shot" href="https://youtu.be/xDugLObvJKA" target="_blank" rel="noopener"><img src="assets/thumb.jpg" alt="DeepSeek Flash 12월 판 영상 썸네일" loading="eager"></a>
+      <div class="body">
+        <div class="who">AI-Native Software Engineer</div>
+        <h2><a href="https://youtu.be/xDugLObvJKA" target="_blank" rel="noopener">DeepSeek Flash 12월 판: 이름은 그대로, 모델이 바뀌었다 — 병렬 도구 호출·컴퓨터 조작, 점수표 각주와 무인 실행 권한 (39.2 → 61.1)</a></h2>
+        <div class="stats">
+          <span><b>6:49</b>길이</span>
+          <span><b>199</b>구독자</span>
+          <span><b>4</b>조회 (게시 1일차)</span>
+          <span><b>1</b>좋아요</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 -->
+<section id="spec">
+  <div class="wrap grid">
+    <aside class="rail">
+      <span class="num">01</span>
+      <h2>기본 스펙</h2>
+      <p>롱폼 · 정적 슬라이드<br>얼굴 없음 · 챕터 12개</p>
+    </aside>
+    <div>
+      <table>
+        <tr><th>제목</th><td>DeepSeek Flash 12월 판: 이름은 그대로, 모델이 바뀌었다 — 병렬 도구 호출·컴퓨터 조작, 점수표 각주와 무인 실행 권한 (39.2 → 61.1)</td></tr>
+        <tr><th>채널</th><td>AI-Native Software Engineer(@AI-NativeSoftwareEngineer) · 구독자 199</td></tr>
+        <tr><th>게시</th><td>2026-12-14 (분석 시점 기준 게시 1일차)</td></tr>
+        <tr><th>성과</th><td>조회 4 · 좋아요 1 · 댓글 없음/비공개 — 성과 판단은 아직 불가</td></tr>
+        <tr><th>길이 / 형식</th><td>6:49 (409s) · 롱폼 · 얼굴 없음 · 정적 슬라이드 + 표·가로 막대 차트 + 나레이션</td></tr>
+        <tr><th>확인 화질</th><td>640x360 · 30fps (고화질 포맷은 PO 토큰 차단으로 확인 못함)</td></tr>
+        <tr><th>자막</th><td>YouTube 자동 자막(한국어) 있음 · 수동 자막 없음 · 영상 자체 자막 유무는 확인 못함</td></tr>
+        <tr><th>챕터</th><td>12개 (0:00·0:25·0:53·1:22·1:56·2:43·3:19·3:59·4:37·5:14·5:41·6:23)</td></tr>
+        <tr><th>소재</th><td>공식 발표문 · 변경 이력 · Computer Use 가이드 · 가격표 · 모델 카드</td></tr>
+        <tr><th>설명란</th><td>영상 요약 8줄(무엇이 나왔나 / 발표 점수 / 다른 모델 비교 / 표 읽기 / 병렬 도구 호출 / 같은 이름 다른 모델 / 컴퓨터 조작 / 권한) + 발표문·가이드·모델 카드 링크 모음</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="script">
+  <div class="wrap grid">
+    <aside class="rail">
+      <span class="num">02</span>
+      <h2>대본 구조</h2>
+      <p>챕터 12개 기준<br>발표 요약 → 표 비판 → 해석</p>
+    </aside>
+    <div>
+      <div class="tl">
+        <div class="row"><div class="t">0:00–0:25</div><div class="k">훅 + 로드맵</div><div class="d">&ldquo;V4.1 플래시의 새 판을 내놓았습니다. API 모델 이름도, 가격도 그대로입니다. 그런데 그 이름 뒤에서 응답하는 모델이 바뀌었습니다&rdquo; → &ldquo;오늘은 세 가지를 봅니다. 발표 숫자를 읽는 법, 같은 이름 아래 모델이 바뀔 때의 대비, 그리고 컴퓨터 조작 권한입니다&rdquo;<div class="quote">논지(같은 별칭 뒤 모델 교체)를 8초 안에 던지고 3부 로드맵 제시</div></div></div>
+        <div class="row"><div class="t">0:25–0:53</div><div class="k">무엇이 나왔나</div><div class="d">12월 14일 V4.1 Flash 12월 판 공개 · 웹·앱·API 같은 날 교체 · MIT 라이선스 가중치 허깅페이스 공개 · 컨텍스트 100만 토큰 · 엔비디아 GPU + 어센드 칩 공동 학습 · &ldquo;최상위 독점 모델과는 아직 격차가 있다고 스스로 적었습니다&rdquo;</div></div>
+        <div class="row"><div class="t">0:53–1:22</div><div class="k">발표 점수</div><div class="d">&ldquo;모두 딥시크가 직접 잰 숫자라는 점을 먼저 짚어둡니다&rdquo; → Terminal-Bench 4.1 39.2→61.1 · Science 11.3→46.5 · THU-ResearchMath 42.7→65.7. 코딩 에이전트 점수는 &ldquo;자체 하네스가 아니라 클로드 코드에서 쟀다&rdquo;고 각주에 적음</div></div>
+        <div class="row"><div class="t">1:22–1:56</div><div class="k">다른 모델과 나란히</div><div class="d">터미널 벤치 61.1은 GPT 6.2 Sol 61.5와 거의 같고 Opus 5.5(66.4)·클로드 계열(68.2)이 앞섬. Science 46.5는 GPT 67.1·Opus 63.3에 한참 아래. THU-ResearchMath 65.7도 GPT 86.2·Opus 81.3에 격차 → &ldquo;터미널은 따라붙었지만 연구용 과제엔 격차가 남아 있습니다&rdquo;</div></div>
+        <div class="row"><div class="t">1:56–2:43</div><div class="k">표 읽기</div><div class="d">OSWorld V2.1 별표는 &ldquo;인터넷 없는 82문제 부분집합&rdquo;에서 잰 값 — 검색을 막으려는 설정. 별표 없는 Minimax·Kimi 점수는 각사 보고서 값 → &ldquo;같은 표 안에 두 가지 시험지가 섞여&rdquo; 있음. 별표끼리만 비교: 12월 83.3 · 10월 74.9 · GPT 75.5 · Opus 87.2. 10월 판 점수는 벤치 4.0의 42.3이 아니라 4.1 재측정 39.2로 적혀 있다는 변경 이력까지 짚음</div></div>
+        <div class="row"><div class="t">2:43–3:19</div><div class="k">병렬 도구 호출</div><div class="d">이번 판이 가장 힘 준 부분은 &ldquo;걸린 시간&rdquo;. 출력 길이는 비슷하나 종단 시간이 크게 감소. 파일 3개를 부를 때 순차 3왕복 vs 병렬 1왕복. 발표 그래프 축도 &ldquo;점수 대 비용&rdquo;에서 &ldquo;점수 대 걸린 시간&rdquo;으로 바뀜. &ldquo;구체적인 시간 숫자는 그림에만 있어서 오늘은 말하지 않겠습니다&rdquo;</div></div>
+        <div class="row"><div class="t">3:19–3:59</div><div class="k">같은 이름, 다른 모델</div><div class="d">공식 가격표의 모델 이름은 <code>deepseek-flash</code>와 <code>deepseek-v4-pro</code> 둘뿐. <code>deepseek-flash</code> 뒤에서는 이제 12월 판이 응답. 옛 이름 <code>deepseek-v4-flash</code>도 받아주지만 요청은 12월 판이 처리. &ldquo;같은 코드가 어느 날부터 다른 모델에게 가는 겁니다&rdquo; → &ldquo;그런지는 따로 확인해야 합니다&rdquo;. 날짜 붙은 이름이 없으니 예전 판이 필요하면 공개 가중치를 직접 돌리거나 그 판을 제공하는 업체를 골라야 함</div></div>
+        <div class="row"><div class="t">3:59–4:37</div><div class="k">컴퓨터 조작</div><div class="d">12월 판부터 지원, 10월 판·V4 Pro는 &ldquo;이 일에 맞춰 학습하지 않아 권하지 않는다&rdquo;고 명시. 모델은 앱 창을 보고 누를 곳·칠 것을 정하고, 실제 조작은 클라이언트가 하고 결과를 다시 모델에 반환. DeepSeek Harness는 내장 플러그인(기본 꺼짐) · Codex는 메시지 창에서 컴퓨터 도구 · Claude Code/Cursor는 MCP 서버 필요 · macOS는 손쉬운 사용 + 화면 기록 권한</div></div>
+        <div class="row"><div class="t">4:37–5:14</div><div class="k">권한 설계</div><div class="d">사용자가 승인한 앱만 조작. MCP로 붙이면 기본은 앱마다 접근을 물어보는 방식. 그런데 Claude Code를 무인으로 돌리면 물어볼 사람이 없음 → 동의 설정을 허용으로 바꾸면 &ldquo;그 연결의 모든 앱 접근 요청이 자동으로 승인&rdquo;된다는 점을 짚고, &ldquo;모든 요청을 자동 승인하려는 경우에만 그렇게 하라고 적었다&rdquo; · 승인 전 이용약관이 자동화를 허용하는지 확인 · 실제 마우스·키보드가 필요한 앱은 별도 설정</div></div>
+        <div class="row"><div class="t">5:14–5:41</div><div class="k">자기 학습을 돕는 모델?</div><div class="d">12월 판이 자기 학습에 필요한 능력(커널 작성·프레임워크 설계)을 키웠다고 발표. 내부 벤치마크 2개(대규모 학습 인프라, 어센드 칩용 커널 작성) → &ldquo;내부 벤치마크라 바깥에서 확인할 수는 없습니다. 이 부분은 방향 정도로 보면 됩니다&rdquo;</div></div>
+        <div class="row"><div class="t">5:41–6:23</div><div class="k">저희 해석 4가지</div><div class="d">&ldquo;여기서부터는 저희 해석입니다&rdquo; — ① 점수표는 각주부터(하네스·별표·벤치 버전) ② 점수와 함께 걸린 시간을 재고, 읽기/쓰기 도구를 나눠야 안전 ③ 별칭 뒤 모델은 바뀌므로 자주 쓰는 과제 묶음으로 재측정 ④ 무인 조작이면 허용 범위가 연결의 모든 앱이므로 앱이 적은 전용 환경에서</div></div>
+        <div class="row"><div class="t">6:23–6:49</div><div class="k">정리 + 질문</div><div class="d">&ldquo;같은 이름과 같은 가격으로 조용히 바뀌었습니다. 점수는 크게 올랐지만 모두 딥시크 측정이고 컴퓨터 조작 점수는 별표끼리만 비교해야 합니다. 여러분의 파이프라인은 이름 뒤에 모델이 바뀐 걸 알아챌 수 있을까요?&rdquo; → 설명란 링크 모음</div></div>
+      </div>
+
+      <h3><span class="tag">Numbers</span>영상이 다룬 수치</h3>
+      <table class="score">
+        <thead><tr><th>벤치마크</th><th>10월 판</th><th>12월 판</th><th>비교 모델</th></tr></thead>
+        <tbody>
+          <tr><td>Terminal-Bench 4.1</td><td>39.2</td><td><b>61.1</b></td><td>GPT 6.2 Sol 61.5 · Opus 66.4 · 클로드 계열 68.2</td></tr>
+          <tr><td>Terminal-Bench Science</td><td>11.3</td><td><b>46.5</b></td><td>GPT 67.1 · Opus 63.3</td></tr>
+          <tr><td>THU-ResearchMath</td><td>42.7</td><td><b>65.7</b></td><td>GPT 86.2 · Opus 81.3</td></tr>
+          <tr><td>OSWorld V2.1 (별표 부분집합 82문제)</td><td>74.9</td><td><b>83.3</b></td><td>GPT 75.5 · Opus 87.2</td></tr>
+          <tr><td>OSWorld 별표 없음</td><td>—</td><td>—</td><td>Minimax·Kimi 수치는 각사 보고서 값 — 별표끼리만 비교</td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <b>표 읽기 규칙 (영상 강조)</b>
+        하네스가 무엇인지(코딩 점수는 Claude Code 하네스), 별표가 무엇인지(인터넷 없는 82문제 부분집합), 벤치마크 버전이 무엇인지(4.0 42.3 → 4.1 재측정 39.2)를 각주부터 확인해야 한다. 모든 점수는 DeepSeek 자체 측정이다.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="visual">
+  <div class="wrap grid">
+    <aside class="rail">
+      <span class="num">03</span>
+      <h2>시각 템플릿</h2>
+      <p>다크 슬라이드 1종 세트<br>청록 강조 · 고정 러닝 헤더</p>
+    </aside>
+    <div>
+      <ul>
+        <li><b>배경/색</b> — 어두운 남색·검정 배경에 청록·민트 계열 1~2색 강조. 큰 흰색 제목, 얇은 회색 본문. 그라디언트·글로우 없음.</li>
+        <li><b>고정 러닝 헤더</b> — 상단 좌측 &ldquo;DeepSeek Flash / 이름은 그대로, 모델이 바뀌었다&rdquo;, 우측 작은 섹션 칩. 전 장면 유지.</li>
+        <li><b>슬라이드 유형 6종</b> — 타이틀 카드(키워드 박스 3개) · 키-값 카드(무엇이 나왔나) · 큰 숫자 비교(39.2 → 61.1) · 가로 막대 차트(모델 줄 세우기) · 각주 달린 표 · 권한/파이프라인 다이어그램.</li>
+        <li><b>근거 표기</b> — 우측 상단 작은 출처(발표문·가이드 URL), 표 하단 각주. &ldquo;왜 82문제인가&rdquo; 같은 캡션을 슬라이드 안에 직접 적음.</li>
+        <li><b>자막</b> — 하단 1줄 한국어 자막. 별도 출처 자막 그래픽은 없음.</li>
+        <li><b>엔딩</b> — 6:45 이후 페이드아웃. 엔드카드·구독 그래픽 없음. 링크는 설명란에만.</li>
+      </ul>
+
+      <figure><img src="assets/grid_0.jpg" alt="스토리보드 프레임 0:00~1:30" loading="lazy"><figcaption>0:00~1:30 — 타이틀 카드, 용어 박스, '무엇이 나왔나' 키-값 카드, 39.2 → 61.1 비교 시작</figcaption></figure>
+      <figure><img src="assets/grid_1.jpg" alt="스토리보드 프레임 1:30~3:00" loading="lazy"><figcaption>1:30~3:00 — 경쟁 모델 막대 차트, 각주 달린 OSWorld 표, 표 읽기 슬라이드, 병렬 호출 다이어그램</figcaption></figure>
+      <figure><img src="assets/grid_2.jpg" alt="스토리보드 프레임 3:00~4:30" loading="lazy"><figcaption>3:00~4:30 — '같은 이름' 표(가격표 별칭), 컴퓨터 조작 동작 설명, 스택별 지원 방식</figcaption></figure>
+      <figure><img src="assets/grid_3.jpg" alt="스토리보드 프레임 4:30~6:00" loading="lazy"><figcaption>4:30~6:00 — 무인 실행 동의 설정 경고 박스, 권한 흐름, 자기 학습 방향</figcaption></figure>
+      <figure><img src="assets/grid_4.jpg" alt="스토리보드 프레임 6:00~6:49" loading="lazy"><figcaption>6:00~6:49 — 해석 4가지 카드, 점수 요약, 질문형 클로징, 페이드아웃</figcaption></figure>
+      <p style="font-size:13px;color:var(--muted)">프레임은 YouTube 스토리보드 타일(약 4.5초 간격, 320×180)을 시간 순으로 이어붙인 것이다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="eval">
+  <div class="wrap grid">
+    <aside class="rail">
+      <span class="num">04</span>
+      <h2>강점과 약점</h2>
+      <p>출처 분리와 각주 읽기<br>정적 슬라이드의 밀도</p>
+    </aside>
+    <div>
+      <div class="two">
+        <div>
+          <h3><span class="tag">Why</span>왜 먹히나 (강점)</h3>
+          <ul>
+            <li><b>0:08 훅이 논지 자체</b> — &ldquo;이름·가격은 그대로인데 응답 모델이 바뀌었다&rdquo;. 모델 발표 요약이 아니라 &lsquo;같은 별칭 리스크&rsquo;라는 관점으로 차별화.</li>
+            <li><b>주장과 출처의 분리</b> — &ldquo;딥시크가 직접 잰 숫자&rdquo;, &ldquo;각주에 적었습니다&rdquo;, &ldquo;바깥에서 확인할 수는 없습니다&rdquo;, &ldquo;여기서부터는 저희 해석입니다&rdquo;를 반복해 과장 리스크를 통제.</li>
+            <li><b>벤치마크 리터러시</b> — 별표 부분집합(인터넷 없는 82문제), 하네스(Claude Code), 벤치 버전(4.0→4.1)까지 설명. 단순 점수 나열보다 신뢰가 높다.</li>
+            <li><b>불리한 사실 공개</b> — 연구·수학 과제 격차, 시간 수치 미확인, 내부 벤치 검증 불가를 숨기지 않음.</li>
+            <li><b>실무 행동으로 연결</b> — &ldquo;여러분의 파이프라인은 이름 뒤에 모델이 바뀐 걸 알아챌 수 있을까요?&rdquo; 질문형 클로징과 해석 4가지.</li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="tag">Weak</span>약점</h3>
+          <ul>
+            <li>대부분 정적 슬라이드(6:49) — 화면 변화가 적어 중반 이탈 위험. 차트도 가로 막대 반복.</li>
+            <li>슬라이드 정보 밀도가 높음 — 프레임에서 표·각주 글자가 거의 읽히지 않음. 모바일 시청에서 각주 표 소화 불가.</li>
+            <li>자동 자막 고유명사 오인식 — 본문 자막은 &ldquo;GPT-4의 61.5&rdquo;, &ldquo;클로드는 68.2&rdquo;로 받아쓰는데 설명란은 &ldquo;GPT 6.2 Sol(61.5)&rdquo;이라 어긋남. 나레이션 고유명사 검수 필요.</li>
+            <li>제목이 100자 넘는 정보 나열형 — 검색엔 노출되지만 클릭 시 훅 기대치가 낮음.</li>
+            <li>설명란에 구독·댓글 유도 문구가 없음(링크 모음만) · 영상 끝도 페이드아웃.</li>
+            <li>조회 4회(게시 1일차)로 성과 검증 전 — 초반 노출 지표를 봐야 판단 가능.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note">
+        <b>확인 못한 항목</b>
+        고화질 포맷은 PO 토큰 차단으로 내려받지 못해 640x360만 확인했다. 프레임은 YouTube 스토리보드 타일(최대 320x180) 기준이라 작은 각주·표 항목은 판독 한계가 있다. 나레이션이 사람인지 TTS인지는 확인하지 않았다. 자막의 &lsquo;클로드 68.2&rsquo;는 설명란에 대응 모델명이 없어 정확한 이름을 확정하지 못했다.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fin">소스와 프레임</div>
+    <p>원본 영상: <a href="https://youtu.be/xDugLObvJKA" target="_blank" rel="noopener">DeepSeek Flash 12월 판: 이름은 그대로, 모델이 바뀌었다</a> (AI-Native Software Engineer). 메타데이터·챕터는 yt-dlp info-json, 대본은 YouTube 자동 자막을 중복 제거해 사용했다. 프레임은 YouTube 스토리보드 타일이다.</p>
+    <p>분석일 2026-12-15 · <a href="https://github.com/dogebi/deepseek-flash-1214-teardown" target="_blank" rel="noopener">github.com/dogebi/deepseek-flash-1214-teardown</a> · <a href="https://dogebi.github.io/shorts-teardown/" target="_blank" rel="noopener">숏츠 2편 비교 페이지</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
